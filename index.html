@@ -2,373 +2,43 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Ye Thura Myo | Technical Support Engineer</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#080b18">
+<title>SHADOW NINJA</title>
 <link rel="stylesheet" href="style.css">
-
 </head>
-
 <body>
-
-
-<header>
-
-<div class="logo">
-Ye Thura
+<div class="game-container">
+  <header>
+    <div class="logo">SHADOW <span>NINJA</span></div>
+    <div class="stats">
+      <span>⭐ <b id="score">0</b></span>
+      <span>❤️ <b id="health">3</b></span>
+      <span>👹 <b id="bossHealth">—</b></span>
+    </div>
+  </header>
+  <div class="game-box">
+    <canvas id="gameCanvas" width="900" height="500"></canvas>
+    <div id="startScreen" class="screen">
+      <h1>SHADOW NINJA</h1><p>DEFEAT THE DEMON BOSS</p>
+      <p class="hint">Move: ◀ ▶ &nbsp; Jump: ▲ &nbsp; Attack: ⚔</p>
+      <button id="startBtn">START GAME</button>
+    </div>
+    <div id="gameOverScreen" class="screen hidden">
+      <h1>GAME OVER</h1><p>YOUR SCORE: <span id="finalScore">0</span></p>
+      <button id="restartBtn">PLAY AGAIN</button>
+    </div>
+    <div id="winScreen" class="screen hidden">
+      <h1>VICTORY!</h1><p>The Demon Boss has been defeated.</p>
+      <button id="nextBtn">PLAY AGAIN</button>
+    </div>
+  </div>
+  <div class="mobile-controls">
+    <div class="movement"><button id="leftBtn">◀</button><button id="rightBtn">▶</button></div>
+    <div class="actions"><button id="attackBtn">⚔</button><button id="jumpBtn">⬆</button></div>
+  </div>
+  <footer>MOBILE ADVENTURE • SOUND ON AFTER START</footer>
 </div>
-
-
-<nav>
-<a href="#about">About</a>
-<a href="#experience">Experience</a>
-<a href="#skills">Skills</a>
-<a href="#projects">Projects</a>
-<a href="#contact">Contact</a>
-</nav>
-
-
-</header>
-
-
-
-<section class="hero">
-
-
-<div class="hero-text">
-
-
-<h1>
-Hi, I'm 
-<span>Ye Thura Myo</span>
-</h1>
-
-
-<h2>
-Technical Support Engineer
-</h2>
-
-
-<p>
-I help businesses solve technical problems through
-IT support, system setup, automation and customer-focused solutions.
-</p>
-
-
-<div class="buttons">
-
-<a href="resume.pdf" class="btn">
-Download Resume
-</a>
-
-
-<a href="https://github.com/tomvyse2024/Tom-Fix-Everything/blob/b7ebf00f3c4f9c69f35358e257686faea9b288df/resume.pdf">
-</a>
-</div>
-
-
-</div>
-
-
-
-<div class="hero-image">
-
-<img src="profile.jpeg">
-
-</div>
-
-
-</section>
-
-
-
-
-
-<section id="about">
-
-<h2>About Me</h2>
-
-
-<p>
-
-Experienced IT Support Specialist with background in
-POS system implementation, business setup,
-software troubleshooting and customer support.
-
-I enjoy solving technical problems and creating
-simple solutions for businesses.
-
-</p>
-
-
-</section>
-
-
-
-
-
-
-<section id="experience">
-
-<h2>Experience</h2>
-
-
-<div class="card">
-
-
-<h3>
-IT Business Setup Freelancer
-</h3>
-
-<span>
-2025 - Present
-</span>
-
-
-<ul>
-
-<li>POS system installation and configuration</li>
-
-<li>Network setup and troubleshooting</li>
-
-<li>Customer training and technical support</li>
-
-<li>Business workflow automation</li>
-
-</ul>
-
-
-</div>
-
-
-
-
-<div class="card">
-
-<h3>
-IT Star Software Development
-</h3>
-
-<span>
-Business Setup Specialist
-</span>
-
-
-<ul>
-
-<li>Software implementation</li>
-
-<li>Client support</li>
-
-<li>System troubleshooting</li>
-
-</ul>
-
-
-</div>
-
-
-
-
-<div class="card">
-
-<h3>
-Anycall Mobile
-</h3>
-
-<span>
-Phone Software Technician
-</span>
-
-
-<ul>
-
-<li>Android software repair</li>
-
-<li>Device troubleshooting</li>
-
-<li>Customer service</li>
-
-</ul>
-
-
-</div>
-
-
-
-</section>
-
-
-
-
-
-
-<section id="skills">
-
-
-<h2>Skills</h2>
-
-
-<div class="skills">
-
-
-<div>💻 Technical Support</div>
-
-<div>🌐 Networking</div>
-
-<div>🖥 Windows Troubleshooting</div>
-
-<div>📊 POS Systems</div>
-
-<div>⚙ Google Apps Script</div>
-
-<div>🗄 SQL Database</div>
-
-<div>🎬 Content Creation</div>
-
-<div>🤖 AI Tools</div>
-
-
-</div>
-
-
-</section>
-
-
-
-
-
-
-
-<section id="projects">
-
-
-<h2>Projects</h2>
-
-
-
-<div class="project">
-
-
-<img src="image3.png">
-
-
-<h3>
-POS Business Setup
-</h3>
-
-
-<p>
-Business system installation,
-network setup and user training.
-</p>
-
-
-</div>
-
-
-
-
-
-<div class="project">
-
-
-<img src="image4.png">
-
-
-<h3>
-Google Sheets Automation Dashboard
-</h3>
-
-
-<p>
-Automated reporting system using
-Google Apps Script.
-</p>
-
-
-</div>
-
-
-
-
-<div class="project">
-
-    <a href="https://www.tiktok.com/@techx.myanmar?is_from_webapp=1&sender_device=pc" target="_blank">
-        <img src="techxlogo.png">
-    </a>
-
-    <h3>
-        Tech X Myanmar
-    </h3>
-<p>
-Technology education content creation
-and digital branding project.
-</p>
-
-
-</div>
-
-
-
-</section>
-
-
-
-
-
-
-
-<section id="contact">
-
-
-<h2>Contact</h2>
-
-
-<p>
-Email:
-<a href="mailto:yethuramyo2003mdy@gmail.com">
-yethuramyo2003mdy@gmail.com
-</a>
-</p>
-
-<p>
-Phone:
-<a>
-+959 798 775 458
-</a>
-</p>
-  
-<p>
-LinkedIn:
-<a href="https://www.linkedin.com/in/ye-thura-myo-68b6a3422/">
-https://www.linkedin.com/in/ye-thura-myo/</a>
-</p>
-
-
-<p>
-Techx Tiktok Account:
-<a href="https://www.tiktok.com/@techx.myanmar?is_from_webapp=1&sender_device=pc</a>">
-https://www.tiktok.com/@techx.myanmar?is_from_webapp=1&sender_device=pc</a>
-</p>
-
-
-
-</section>
-
-
-
-
-
-
-<footer>
-
-© 2026 Ye Thura Myo
-
-</footer>
-
-
-
+<script src="game.js"></script>
 </body>
 </html>
