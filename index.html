@@ -31,6 +31,7 @@
         <button class="tab" data-tab="divider">Voltage Divider</button>
         <button class="tab" data-tab="led">LED Resistor</button>
         <button class="tab" data-tab="converter">DC Converter</button>
+        <button class="tab" data-tab="autoSupply">Auto Power Supply</button>
         <button class="tab" data-tab="battery">Battery</button>
       </div>
 
@@ -91,6 +92,22 @@
         <button class="action" id="convBtn">တွက်ချက်မယ်</button><div class="result" id="convResult" aria-live="polite">Converter အချက်အလက် ဒီမှာပြပါမယ်။</div>
         <div class="formula-note">Pout = Vout × Iout<br>Pin ≈ Pout / Efficiency<br>Iin ≈ Pin / Vin</div>
         <div class="warning">အရေးကြီး — ဒီ Calculator က Resistor တစ်လုံးနဲ့ Voltage လျှော့ဖို့ မညွှန်ကြားပါ။ 12V မှ 9V ကို 2A ထုတ်မယ်ဆိုရင် သင့်တော်တဲ့ Current rating ရှိသော Buck Converter ကိုသုံးပါ။ Converter ရဲ့ Input/Output current rating, အပူချိန်နဲ့ Cooling ကိုလည်း စစ်ဆေးပါ။</div>
+      </section>
+
+
+      <section class="calculator" id="autoSupply">
+        <div class="calc-intro"><span class="number">07</span><div><h3>Auto Power Supply Designer</h3><p>Input / Output တန်ဖိုးထည့်ရုံနဲ့ Converter နဲ့ လိုအပ်တဲ့ပစ္စည်းတွေကို အလိုအလျောက်တွက်မယ်</p></div></div>
+        <div class="field-grid">
+          <label>Input Voltage (V)<input id="autoVin" type="number" min="0.1" step="any" value="12"></label>
+          <label>Input Current အများဆုံး (A)<input id="autoIinMax" type="number" min="0.01" step="any" value="2"></label>
+          <label>လိုချင်တဲ့ Output Voltage (V)<input id="autoVout" type="number" min="0.1" step="any" value="5"></label>
+          <label>လိုချင်တဲ့ Output Current (A)<input id="autoIout" type="number" min="0.01" step="any" value="1"></label>
+          <label>Converter Efficiency (%)<input id="autoEff" type="number" min="50" max="99" step="any" value="90"></label>
+        </div>
+        <button class="action" id="autoCalcBtn">Auto တွက်ချက်မယ်</button>
+        <div class="result" id="autoResult" aria-live="polite">Input နဲ့ Output တန်ဖိုးတွေထည့်ပြီး တွက်ချက်ပါ။</div>
+        <div class="auto-diagram" id="autoDiagram" aria-live="polite">Circuit ချိတ်ဆက်ပုံကို ဒီမှာပြပါမယ်။</div>
+        <div class="warning">အရေးကြီး — ဒီတွက်ချက်မှုက DC power supply အတွက် ခန့်မှန်းချက်ပါ။ Resistor နဲ့ Load current ကို ထိန်းဖို့ မကြိုးစားပါနဲ့။ Buck/Boost Converter ကို Input voltage, Output voltage, Continuous current နဲ့ အပူချိန်အရ ရွေးပါ။</div>
       </section>
 
       <section class="calculator" id="battery">
