@@ -118,6 +118,211 @@
     </section>
 
     <section class="section safety" id="safety"><div class="safety-icon">!</div><div><div class="eyebrow">SAFETY FIRST</div><h2>လက်တွေ့မစမ်းခင် သတိပြုရန်</h2><ul><li>ဒီ Website ရဲ့ Calculator တွေဟာ အခြေခံတွက်ချက်မှုနဲ့ ပညာရေးအတွက် ဖြစ်ပါတယ်။</li><li>Resistor ရဲ့ Watt rating ကို တွက်ချက်ထားတဲ့ Power ထက် အနည်းဆုံး 2 ဆခန့် ပိုမြင့်တာရွေးပါ။ လက်တွေ့အပူချိန်နဲ့ Derating ကိုပါ စဉ်းစားပါ။</li><li>Battery တွေကို Series/Parallel ဆက်ရာမှာ Voltage, chemistry, capacity နဲ့ protection/BMS ကိုက်ညီမှု စစ်ဆေးပါ။</li><li>AC mains voltage ကို အတွေ့အကြုံမရှိဘဲ မစမ်းသပ်ပါနဲ့။</li></ul></div></section>
+ 
+<section class="section practical-guide" id="practical">
+
+  <div class="eyebrow">LEARN ELECTRONICS</div>
+  <h2>လက်တွေ့ Electronic သင်ခန်းစာများ</h2>
+  <p class="guide-description">
+    အခြေခံမှစပြီး လက်တွေ့ Circuit တည်ဆောက်နိုင်သည်အထိ
+    အဆင့်ဆင့်လေ့လာပါ။
+  </p>
+
+  <!-- LESSON 1 -->
+  <article class="lesson">
+    <h3>01. Voltage, Current, Resistance ဆိုတာဘာလဲ?</h3>
+
+    <p><b>Voltage (V)</b> - လျှပ်စစ်ဖိအားဖြစ်ပါတယ်။</p>
+    <p><b>Current (A)</b> - လျှပ်စစ်စီးဆင်းမှုပမာဏဖြစ်ပါတယ်။</p>
+    <p><b>Resistance (Ω)</b> - လျှပ်စစ်စီးဆင်းမှုကို တားဆီးပေးပါတယ်။</p>
+    <p><b>Power (W)</b> - အသုံးပြုနေတဲ့ လျှပ်စစ်စွမ်းအားဖြစ်ပါတယ်။</p>
+
+    <div class="lesson-example">
+      ဥပမာ - 12V Battery ကို 6Ω Resistor နဲ့ဆက်မယ်ဆိုရင်
+      <br><br>
+      I = V / R
+      <br>
+      I = 12 / 6
+      <br>
+      <b>Current = 2A</b>
+      <br>
+      Power = 12 × 2 = 24W
+    </div>
+  </article>
+
+  <!-- LESSON 2 -->
+  <article class="lesson">
+    <h3>02. Resistor ကို ဘယ်လိုဆက်ရမလဲ?</h3>
+
+    <h4>Series Connection (တန်းဆက်)</h4>
+    <p>
+      Resistor တွေကို တစ်လုံးပြီးတစ်လုံး အစဉ်လိုက်ဆက်တာပါ။
+      Current က အားလုံးမှာ တူညီပါတယ်။
+    </p>
+
+    <pre class="circuit"> (+) ──[R1]──[R2]──[R3]── (-) </pre>
+
+    <p>ဥပမာ - 100Ω + 200Ω + 300Ω</p>
+    <p><b>Total Resistance = 600Ω</b></p>
+
+    <h4>Parallel Connection (ပြိုင်ဆက်)</h4>
+    <p>
+      Resistor တွေရဲ့ ဘေးနှစ်ဖက်ကို တူညီတဲ့ Node တွေဆီ ဆက်တာပါ။
+      Voltage က တူညီပါတယ်။
+    </p>
+
+    <pre class="circuit">       ┌──[R1]──┐
+ (+) ──┤        ├── (-)
+       ├──[R2]──┤
+       └──[R3]──┘</pre>
+
+    <p>100Ω နဲ့ 100Ω ကို Parallel ဆက်ရင်</p>
+    <p><b>Total Resistance = 50Ω</b></p>
+  </article>
+
+  <!-- LESSON 3 -->
+  <article class="lesson">
+    <h3>03. 12V ကို 9V ဘယ်လိုပြောင်းမလဲ?</h3>
+
+    <p>ဥပမာ - Input 12V, Output 9V, Current 2A</p>
+
+    <div class="lesson-example">
+      Output Power = 9 × 2
+      <br>
+      <b>18W</b>
+      <br><br>
+      Efficiency 90% ဆိုပါက
+      <br>
+      Input Power = 18 / 0.9
+      <br>
+      <b>20W</b>
+      <br><br>
+      Input Current = 20 / 12
+      <br>
+      <b>1.67A ခန့်</b>
+    </div>
+
+    <h4>လိုအပ်သောပစ္စည်းများ</h4>
+    <ul>
+      <li>12V DC Power Supply</li>
+      <li>DC-DC Buck Converter (သင့်တော်သော Power Rating ရှိရမည်)</li>
+      <li>Multimeter</li>
+      <li>Connecting Wires</li>
+      <li>9V Load</li>
+    </ul>
+
+    <h4>ချိတ်ဆက်ပုံ</h4>
+    <pre class="circuit">
+12V (+) ───── IN+  Buck Converter
+12V (-) ───── IN-
+
+               OUT+ ───── 9V (+)
+               OUT- ───── 9V (-)
+    </pre>
+
+    <h4>လက်တွေ့လုပ်ဆောင်ပုံ</h4>
+    <ol>
+      <li>Power Supply ကို ပိတ်ထားပါ။</li>
+      <li>12V Positive ကို IN+ ချိတ်ပါ။</li>
+      <li>12V Negative ကို IN- ချိတ်ပါ။</li>
+      <li>Load မချိတ်သေးဘဲ Power ဖွင့်ပါ။</li>
+      <li>Multimeter ကို DC Voltage Mode ထားပြီး Output ကိုတိုင်းပါ။</li>
+      <li>Converter မှာ Adjust လုပ်နိုင်တဲ့အမျိုးအစားဆိုရင် 9V ဖြစ်အောင် ချိန်ပါ။</li>
+      <li>Power ပြန်ပိတ်ပြီးမှ Load ကိုချိတ်ပါ။</li>
+      <li>Power ဖွင့်ပြီး Output Voltage နဲ့ အပူချိန်ကို ပြန်စစ်ပါ။</li>
+    </ol>
+
+    <div class="lesson-warning">
+      သတိ - 1.5Ω Resistor တစ်လုံးနဲ့ 12V ကို 9V ချပြီး 2A ထုတ်ဖို့ မကြိုးစားပါနဲ့။
+      Resistor မှာ 6W အပူထွက်မှာဖြစ်ပြီး Load Current ပြောင်းတာနဲ့ Output Voltage ပါ ပြောင်းသွားပါမယ်။
+    </div>
+  </article>
+
+  <!-- LESSON 4 -->
+  <article class="lesson">
+    <h3>04. LED မီးလုံးကို ဘယ်လိုဆက်မလဲ?</h3>
+
+    <p>လိုအပ်သောပစ္စည်းများ</p>
+    <ul>
+      <li>5V DC Supply</li>
+      <li>Red LED</li>
+      <li>150Ω Resistor</li>
+      <li>Connecting Wires</li>
+    </ul>
+
+    <pre class="circuit">
+5V (+) ──[150Ω]──|>|── GND (-)
+                   LED
+    </pre>
+
+    <p>LED Forward Voltage ကို 2V နဲ့ Current ကို 20mA သတ်မှတ်မယ်။</p>
+
+    <div class="lesson-example">
+      R = (5 - 2) / 0.02
+      <br>
+      R = 150Ω
+      <br>
+      <b>150Ω Resistor သုံးနိုင်ပါတယ်။</b>
+    </div>
+
+    <h4>လုပ်ဆောင်ပုံ</h4>
+    <ol>
+      <li>LED ရဲ့ ရှည်တဲ့ခြေထောက်က Anode (+) ဖြစ်ပါတယ်။</li>
+      <li>တိုတဲ့ခြေထောက်က Cathode (-) ဖြစ်ပါတယ်။</li>
+      <li>5V Positive ကနေ 150Ω Resistor ကို ဆက်ပါ။</li>
+      <li>Resistor ရဲ့နောက်ကို LED Anode ချိတ်ပါ။</li>
+      <li>LED Cathode ကို GND ချိတ်ပါ။</li>
+      <li>Power ဖွင့်ပြီး LED လင်းမလင်း စစ်ပါ။</li>
+    </ol>
+  </article>
+
+  <!-- LESSON 5 -->
+  <article class="lesson">
+    <h3>05. Multimeter အသုံးပြုနည်း</h3>
+
+    <ul>
+      <li><b>DCV:</b> Battery Voltage တိုင်းရန်</li>
+      <li><b>ACV:</b> AC Voltage တိုင်းရန်</li>
+      <li><b>DCA:</b> DC Current တိုင်းရန်</li>
+      <li><b>Ω:</b> Resistance တိုင်းရန်</li>
+      <li><b>Continuity:</b> Wire ပြတ်မပြတ် စစ်ရန်</li>
+    </ul>
+
+    <div class="lesson-warning">
+      Resistance နဲ့ Continuity ကိုတိုင်းတဲ့အခါ
+      Circuit Power ကို ပိတ်ထားပါ။
+      Current တိုင်းတာတဲ့အခါ Meter ကို Load နဲ့ Series ဆက်ရပါတယ်။
+      Current Mode နဲ့ Battery ကို တိုက်ရိုက်မထိပါနဲ့။
+    </div>
+  </article>
+
+  <!-- LESSON 6 -->
+  <article class="lesson">
+    <h3>06. Battery Series / Parallel</h3>
+
+    <h4>Series Battery</h4>
+    <pre class="circuit">
+(-) [3.7V] (+)──(-) [3.7V] (+)
+    </pre>
+    <p>တူညီသော 3.7V Battery နှစ်လုံး Series ဆက်ရင် Nominal Voltage 7.4V ဖြစ်ပါတယ်။</p>
+
+    <h4>Parallel Battery</h4>
+    <pre class="circuit">
+       ┌──[3.7V Battery]──┐
+ (+) ──┤                 ├── (-)
+       └──[3.7V Battery]──┘
+    </pre>
+    <p>တူညီသော 3.7V Battery နှစ်လုံး Parallel ဆက်ရင် Voltage 3.7V ပဲဖြစ်ပြီး Capacity ပေါင်းတိုးပါတယ်။</p>
+
+    <div class="lesson-warning">
+      Battery အမျိုးအစား၊ Voltage၊ Capacity နဲ့ Charge အခြေအနေ
+      ကိုက်ညီမှုမရှိဘဲ Series / Parallel မဆက်ပါနဲ့။
+      သင့်တော်သော BMS နဲ့ Protection Circuit လိုအပ်ပါတယ်။
+    </div>
+  </article>
+
+</section>
+
   </main>
   <footer><a class="brand" href="#"><span class="brand-mark">X</span><span>TECH <b>X</b><small>ELECTRONIC BASIC</small></span></a><p>Learn it. Calculate it. Build it.</p><small>© 2026 TECH X • Educational tool</small></footer>
   <script src="script.js"></script>
