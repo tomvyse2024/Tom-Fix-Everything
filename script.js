@@ -265,3 +265,73 @@ $('batBtn').addEventListener('click', () => {
 });
 
 console.log('TECH X Electronic Calculator Loaded Successfully!');
+
+
+// 7. AUTO POWER SUPPLY DESIGNER
+$('autoCalcBtn').addEventListener('click', () => {
+  const vin = num('autoVin');
+  const iinMax = num('autoIinMax');
+  const vout = num('autoVout');
+  const iout = num('autoIout');
+  const effPct = num('autoEff');
+  const eff = effPct / 100;
+
+  if ([vin, iinMax, vout, iout, effPct].some(x => !Number.isFinite(x) || x <= 0) || effPct > 99 || effPct < 50) {
+    show('autoResult', err('တန်ဖိုးအားလုံးကို မှန်ကန်စွာထည့်ပါ။ Efficiency ကို 50% မှ 99% အတွင်း ထည့်ပါ။'));
+    $('autoDiagram').textContent = 'တန်ဖိုးမှန်ကန်စွာထည့်ပြီးမှ Circuit ပုံစံကို ပြပါမယ်။';
+    return;
+  }
+
+  if (vin === vout) {
+    show('autoResult', err('Input နဲ့ Output Voltage တူနေပါတယ်။ Voltage ပြောင်းဖို့ Converter မလိုနိုင်ပေမဲ့ Load အတွက် သင့်တော်တဲ့ Regulator/Power supply ကို စစ်ဆေးပါ။'));
+    $('autoDiagram').textContent = 'Input voltage နဲ့ output voltage တူညီနေသောကြောင့် converter topology ကို အလိုအလျောက် မသတ်မှတ်ထားပါ။';
+    return;
+  }
+
+  const pout = vout * iout;
+  const pin = pout / eff;
+  const iin = pin / vin;
+  const maxOutA = vin * iinMax * eff / vout;
+  const loss = pin - pout;
+  const topology = vin > vout ? 'Buck Converter (Step-down)' : 'Boost Converter (Step-up)';
+  const feasible = iin <= iinMax;
+  const recommendedA = iout * 1.5;
+  const recommendedW = pout * 1.5;
+
+  const status = feasible
+    ? '<span class="auto-ok">Input Power လုံလောက်ပါတယ် (တွက်ချက်မှုအရ)</span>'
+    : '<span class="auto-bad">Input Power မလုံလောက်ပါ။ Load Current လျှော့ပါ သို့မဟုတ် ပိုအားကောင်းတဲ့ Supply သုံးပါ။</span>';
+
+  show('autoResult', `
+    <strong>အလိုအလျောက်တွက်ချက်ရလဒ်</strong>
+    <div class="auto-result-grid">
+      <div class="auto-metric"><small>လိုအပ်သော Converter</small><b>${topology}</b></div>
+      <div class="auto-metric"><small>Output Power</small><b>${fmt(pout)} W</b></div>
+      <div class="auto-metric"><small>ခန့်မှန်း Input Current</small><b>${fmt(iin)} A</b></div>
+      <div class="auto-metric"><small>Input Current Limit</small><b>${fmt(iinMax)} A</b></div>
+      <div class="auto-metric"><small>Input အရ ခန့်မှန်းရနိုင်သော Output Current</small><b>${fmt(maxOutA)} A</b></div>
+      <div class="auto-metric"><small>Converter မှာ အပူအဖြစ်ဆုံးရှုံးမည့် Power</small><b>${fmt(loss)} W</b></div>
+    </div>
+    <p>${status}</p>
+    <ul class="auto-list">
+      <li>Converter ရွေးချယ်ရန်: Input ${fmt(vin)}V ကို ခံနိုင်ရမည်၊ Output ကို ${fmt(vout)}V ချိန်နိုင်ရမည်။</li>
+      <li>Output Current rating: အနည်းဆုံး ${fmt(recommendedA)}A continuous (လိုချင်တဲ့ ${fmt(iout)}A ထက် 50% margin) ရှိတာရွေးပါ။</li>
+      <li>Power rating: အနည်းဆုံး ${fmt(recommendedW)}W ခန့် continuous rating ကို ရည်မှန်းပါ။ Datasheet နဲ့ cooling ကိုစစ်ပါ။</li>
+      <li>Series Resistor: <b>မလိုပါ</b>။ Power converter ကိုသုံးပါ။</li>
+    </ul>
+    <span class="sub">Efficiency ${fmt(effPct,1)}% ကို ယူဆထားတဲ့ ခန့်မှန်းချက်ဖြစ်ပြီး လက်တွေ့ရလဒ်က Converter အရည်အသွေး၊ အပူချိန်နဲ့ ဝါယာကြိုးပေါ်မူတည်ပြီး ကွာနိုင်ပါတယ်။</span>
+  `);
+
+  $('autoDiagram').innerHTML = `<strong>လက်တွေ့ချိတ်ဆက်ပုံ</strong>
+DC Input (+) ──── IN+   [${topology}]
+DC Input (-) ──── IN-
+
+                    OUT+ ──── Load (+) ${fmt(vout)}V
+                    OUT- ──── Load (-)
+
+<strong>ချိတ်ဆက်ရန်</strong>
+1. Power ပိတ်ထားပြီး Input (+/-) ကို IN+ / IN- မှန်ကန်စွာချိတ်ပါ။
+2. Output ကို Load မချိတ်သေးဘဲ Power ဖွင့်ပြီး Multimeter နဲ့ ${fmt(vout)}V ဖြစ်အောင် ချိန်ပါ။
+3. Power ပိတ်ပြီးမှ Load ကိုချိတ်ပါ။ ပြန်ဖွင့်ပြီး Voltage, Current နဲ့ အပူချိန် စစ်ပါ။
+4. Converter ရဲ့ polarity နဲ့ datasheet ကို အရင်စစ်ဆေးပါ။`;
+});
