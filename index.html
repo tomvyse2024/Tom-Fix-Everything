@@ -1,44 +1,125 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="my">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#080b18">
-<title>SHADOW NINJA</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="TECH X Electronic Basic - Ohm's law, resistor, series, parallel, voltage divider, LED resistor and battery calculators.">
+  <title>TECH X | Electronic Basic</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="game-container">
-  <header>
-    <div class="logo">SHADOW <span>NINJA</span></div>
-    <div class="stats">
-      <span>⭐ <b id="score">0</b></span>
-      <span>❤️ <b id="health">3</b></span>
-      <span>👹 <b id="bossHealth">—</b></span>
-    </div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">X</span><span>TECH <b>X</b><small>ELECTRONIC BASIC</small></span></a>
+    <nav><a href="#calculators">Calculators</a><a href="#guide">Basic Guide</a><a href="#safety">Safety</a></nav>
   </header>
-  <div class="game-box">
-    <canvas id="gameCanvas" width="900" height="500"></canvas>
-    <div id="startScreen" class="screen">
-      <h1>SHADOW NINJA</h1><p>DEFEAT THE DEMON BOSS</p>
-      <p class="hint">Move: ◀ ▶ &nbsp; Jump: ▲ &nbsp; Attack: ⚔</p>
-      <button id="startBtn">START GAME</button>
-    </div>
-    <div id="gameOverScreen" class="screen hidden">
-      <h1>GAME OVER</h1><p>YOUR SCORE: <span id="finalScore">0</span></p>
-      <button id="restartBtn">PLAY AGAIN</button>
-    </div>
-    <div id="winScreen" class="screen hidden">
-      <h1>VICTORY!</h1><p>The Demon Boss has been defeated.</p>
-      <button id="nextBtn">PLAY AGAIN</button>
-    </div>
-  </div>
-  <div class="mobile-controls">
-    <div class="movement"><button id="leftBtn">◀</button><button id="rightBtn">▶</button></div>
-    <div class="actions"><button id="attackBtn">⚔</button><button id="jumpBtn">⬆</button></div>
-  </div>
-  <footer>MOBILE ADVENTURE • SOUND ON AFTER START</footer>
-</div>
-<script src="game.js"></script>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">LEARN • CALCULATE • BUILD</div>
+      <h1>Electronics ကို<br><span>လွယ်လွယ်ကူကူ</span> နားလည်မယ်</h1>
+      <p>Voltage, Current, Resistance, Power နဲ့ Circuit တွေကို အလိုအလျောက်တွက်ချက်ပြီး လက်တွေ့အသုံးချနိုင်ဖို့။</p>
+      <a class="primary-btn" href="#calculators">စတင်တွက်ချက်မယ် <span>→</span></a>
+      <div class="hero-stats"><div><b>V</b><small>Voltage</small></div><div><b>A</b><small>Current</small></div><div><b>Ω</b><small>Resistance</small></div><div><b>W</b><small>Power</small></div></div>
+    </section>
+
+    <section id="calculators" class="section">
+      <div class="section-heading"><div><div class="eyebrow">TOOLS</div><h2>Electronic Calculators</h2></div><p>တန်ဖိုးတွေထည့်ပါ။ အဖြေကို ချက်ချင်းကြည့်ပါ။</p></div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="ohm">Ohm's Law</button>
+        <button class="tab" data-tab="resistors">Series / Parallel</button>
+        <button class="tab" data-tab="divider">Voltage Divider</button>
+        <button class="tab" data-tab="led">LED Resistor</button>
+        <button class="tab" data-tab="converter">DC Converter</button>
+        <button class="tab" data-tab="battery">Battery</button>
+      </div>
+
+      <section class="calculator active" id="ohm">
+        <div class="calc-intro"><span class="number">01</span><div><h3>Ohm's Law Calculator</h3><p>V = I × R | P = V × I</p></div></div>
+        <p class="hint">တွက်ချင်တဲ့တန်ဖိုးတစ်ခုကို မသိသေးတဲ့အတိုင်းထားပြီး ကျန်တဲ့ ၂ ခု သို့မဟုတ် Power တန်ဖိုးတွေထည့်ပါ။</p>
+        <div class="field-grid">
+          <label>Voltage (V)<input id="ohmV" type="number" min="0" step="any" placeholder="ဥပမာ 12"></label>
+          <label>Current (A)<input id="ohmI" type="number" min="0" step="any" placeholder="ဥပမာ 2"></label>
+          <label>Resistance (Ω)<input id="ohmR" type="number" min="0" step="any" placeholder="ဥပမာ 6"></label>
+          <label>Power (W) <span class="optional">optional</span><input id="ohmP" type="number" min="0" step="any" placeholder="ဥပမာ 24"></label>
+        </div>
+        <button class="action" id="ohmBtn">တွက်ချက်မယ်</button><div class="result" id="ohmResult" aria-live="polite">တန်ဖိုးတွေထည့်ပြီး Calculate ကိုနှိပ်ပါ။</div>
+      </section>
+
+      <section class="calculator" id="resistors">
+        <div class="calc-intro"><span class="number">02</span><div><h3>Series / Parallel Resistors</h3><p>Resistor တွေကို အစဉ်လိုက်၊ အပြိုင် ဆက်သွယ်ခြင်း</p></div></div>
+        <div class="field-grid">
+          <label>Connection Type<select id="resType"><option value="series">Series (တန်းဆက်)</option><option value="parallel">Parallel (ပြိုင်ဆက်)</option></select></label>
+          <label>Resistor values (Ω)<input id="resValues" type="text" value="100, 220, 330" placeholder="100, 220, 330"></label>
+        </div>
+        <p class="hint">Resistor တန်ဖိုးတွေကို comma (,) ခြားပြီးရေးပါ။ ဥပမာ 100, 220, 330</p>
+        <button class="action" id="resBtn">တွက်ချက်မယ်</button><div class="result" id="resResult" aria-live="polite">ရလဒ် ဒီမှာပြပါမယ်။</div>
+        <div class="formula-note"><b>Series:</b> Rtotal = R1 + R2 + ...<br><b>Parallel:</b> 1/Rtotal = 1/R1 + 1/R2 + ...</div>
+      </section>
+
+      <section class="calculator" id="divider">
+        <div class="calc-intro"><span class="number">03</span><div><h3>Voltage Divider</h3><p>Resistor နှစ်လုံးဖြင့် Voltage ခွဲယူခြင်း</p></div></div>
+        <div class="field-grid">
+          <label>Input Voltage (V)<input id="divVin" type="number" min="0" step="any" value="12"></label>
+          <label>R1 (Ω) <span class="optional">အပေါ် Resistor</span><input id="divR1" type="number" min="0" step="any" value="1000"></label>
+          <label>R2 (Ω) <span class="optional">အောက် Resistor</span><input id="divR2" type="number" min="0" step="any" value="1000"></label>
+        </div>
+        <button class="action" id="divBtn">Output တွက်မယ်</button><div class="result" id="divResult" aria-live="polite">Output voltage ကို ဒီမှာပြပါမယ်။</div>
+        <div class="formula-note">Vout = Vin × R2 / (R1 + R2)</div>
+        <div class="warning">သတိပြုရန် — Voltage Divider သည် signal/reference voltage အတွက်သာ သင့်တော်ပါတယ်။ Load က Current များများဆွဲရင် Output voltage ကျသွားနိုင်ပါတယ်။ Power supply အဖြစ် မသုံးပါနဲ့။</div>
+      </section>
+
+      <section class="calculator" id="led">
+        <div class="calc-intro"><span class="number">04</span><div><h3>LED Resistor Calculator</h3><p>LED ကို မီးလောင်မသွားအောင် Series Resistor တွက်မယ်</p></div></div>
+        <div class="field-grid">
+          <label>Supply Voltage (V)<input id="ledVs" type="number" min="0" step="any" value="5"></label>
+          <label>LED Forward Voltage (V)<input id="ledVf" type="number" min="0" step="any" value="2"></label>
+          <label>LED Current (mA)<input id="ledMa" type="number" min="0" step="any" value="20"></label>
+        </div>
+        <button class="action" id="ledBtn">Resistor တွက်မယ်</button><div class="result" id="ledResult" aria-live="polite">လိုအပ်တဲ့ Resistor ကို ဒီမှာပြပါမယ်။</div>
+        <div class="formula-note">R = (Vsupply − VLED) / ILED</div>
+      </section>
+
+      <section class="calculator" id="converter">
+        <div class="calc-intro"><span class="number">05</span><div><h3>DC Voltage Converter</h3><p>Voltage ပြောင်းရာမှာ Power နဲ့ Current ကို စစ်ဆေးမယ်</p></div></div>
+        <div class="field-grid">
+          <label>Input Voltage (V)<input id="convIn" type="number" min="0" step="any" value="12"></label>
+          <label>Output Voltage (V)<input id="convOut" type="number" min="0" step="any" value="9"></label>
+          <label>Output Current (A)<input id="convA" type="number" min="0" step="any" value="2"></label>
+          <label>Efficiency (%)<input id="convEff" type="number" min="1" max="100" step="any" value="90"></label>
+        </div>
+        <button class="action" id="convBtn">တွက်ချက်မယ်</button><div class="result" id="convResult" aria-live="polite">Converter အချက်အလက် ဒီမှာပြပါမယ်။</div>
+        <div class="formula-note">Pout = Vout × Iout<br>Pin ≈ Pout / Efficiency<br>Iin ≈ Pin / Vin</div>
+        <div class="warning">အရေးကြီး — ဒီ Calculator က Resistor တစ်လုံးနဲ့ Voltage လျှော့ဖို့ မညွှန်ကြားပါ။ 12V မှ 9V ကို 2A ထုတ်မယ်ဆိုရင် သင့်တော်တဲ့ Current rating ရှိသော Buck Converter ကိုသုံးပါ။ Converter ရဲ့ Input/Output current rating, အပူချိန်နဲ့ Cooling ကိုလည်း စစ်ဆေးပါ။</div>
+      </section>
+
+      <section class="calculator" id="battery">
+        <div class="calc-intro"><span class="number">06</span><div><h3>Battery Capacity & Runtime</h3><p>Wh နဲ့ အသုံးခံချိန် ခန့်မှန်းမယ်</p></div></div>
+        <div class="field-grid">
+          <label>Battery Voltage (V)<input id="batV" type="number" min="0" step="any" value="3.7"></label>
+          <label>Capacity (mAh)<input id="batMah" type="number" min="0" step="any" value="5000"></label>
+          <label>Load Power (W)<input id="batW" type="number" min="0" step="any" value="5"></label>
+          <label>Usable efficiency (%)<input id="batEff" type="number" min="1" max="100" step="any" value="85"></label>
+        </div>
+        <button class="action" id="batBtn">Battery တွက်မယ်</button><div class="result" id="batResult" aria-live="polite">Battery energy နဲ့ ခန့်မှန်းအသုံးခံချိန် ဒီမှာပြပါမယ်။</div>
+        <div class="formula-note">Wh = V × Ah<br>Runtime (hours) ≈ Wh × efficiency / Load (W)</div>
+      </section>
+    </section>
+
+    <section class="section guide" id="guide">
+      <div class="eyebrow">QUICK KNOWLEDGE</div><h2>Electronic Basic အခြေခံများ</h2>
+      <div class="guide-grid">
+        <article><div class="symbol">V</div><h3>Voltage</h3><p>လျှပ်စစ်ဖိအား (Electrical Potential Difference) ဖြစ်ပြီး Volt (V) နဲ့ တိုင်းတာတယ်။</p></article>
+        <article><div class="symbol">A</div><h3>Current</h3><p>လျှပ်စစ်စီးဆင်းမှုပမာဏဖြစ်ပြီး Ampere (A) နဲ့ တိုင်းတာတယ်။</p></article>
+        <article><div class="symbol">Ω</div><h3>Resistance</h3><p>လျှပ်စစ်စီးဆင်းမှုကို တားဆီးတဲ့ ပမာဏဖြစ်ပြီး Ohm (Ω) နဲ့ တိုင်းတာတယ်။</p></article>
+        <article><div class="symbol">W</div><h3>Power</h3><p>လျှပ်စစ်စွမ်းအား အသုံးပြုမှုနှုန်းဖြစ်ပြီး Watt (W) နဲ့ တိုင်းတာတယ်။</p></article>
+      </div>
+      <div class="formula-board"><h3>အရေးကြီး Formula များ</h3><div><span>Ohm's Law</span><b>V = I × R</b></div><div><span>Power</span><b>P = V × I</b></div><div><span>Energy</span><b>Wh = V × Ah</b></div><div><span>Current</span><b>I = V / R</b></div></div>
+    </section>
+
+    <section class="section safety" id="safety"><div class="safety-icon">!</div><div><div class="eyebrow">SAFETY FIRST</div><h2>လက်တွေ့မစမ်းခင် သတိပြုရန်</h2><ul><li>ဒီ Website ရဲ့ Calculator တွေဟာ အခြေခံတွက်ချက်မှုနဲ့ ပညာရေးအတွက် ဖြစ်ပါတယ်။</li><li>Resistor ရဲ့ Watt rating ကို တွက်ချက်ထားတဲ့ Power ထက် အနည်းဆုံး 2 ဆခန့် ပိုမြင့်တာရွေးပါ။ လက်တွေ့အပူချိန်နဲ့ Derating ကိုပါ စဉ်းစားပါ။</li><li>Battery တွေကို Series/Parallel ဆက်ရာမှာ Voltage, chemistry, capacity နဲ့ protection/BMS ကိုက်ညီမှု စစ်ဆေးပါ။</li><li>AC mains voltage ကို အတွေ့အကြုံမရှိဘဲ မစမ်းသပ်ပါနဲ့။</li></ul></div></section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-mark">X</span><span>TECH <b>X</b><small>ELECTRONIC BASIC</small></span></a><p>Learn it. Calculate it. Build it.</p><small>© 2026 TECH X • Educational tool</small></footer>
+  <script src="script.js"></script>
 </body>
 </html>
