@@ -93,3 +93,16 @@
     font-size: 11px;
   }
 }
+
+/* AUTO POWER SUPPLY DESIGNER */
+.auto-diagram{margin-top:16px;padding:18px;border:1px solid #2c5265;border-radius:10px;background:#081827;color:#c9d9e9;font-size:13px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
+.auto-diagram strong{color:#35d4e5}
+.auto-result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.auto-metric{background:#12243a;border:1px solid #263f5a;border-radius:8px;padding:12px}
+.auto-metric small{display:block;color:#9aabc1;font-size:11px}
+.auto-metric b{display:block;color:#35d4e5;font-size:18px;margin-top:3px}
+.auto-list{margin:12px 0 0;padding-left:20px;color:#c9d9e9}
+.auto-list li{margin:5px 0}
+.auto-ok{color:#67e0b1;font-weight:700}
+.auto-bad{color:#ff9c91;font-weight:700}
+@media(max-width:600px){.auto-result-grid{grid-template-columns:1fr}}
